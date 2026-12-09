@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!4 &57701046 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1795147795199459304, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
+  m_PrefabInstance: {fileID: 1788724328569348704}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -361,22 +366,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &949622930 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8352191119729558501, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
-  m_PrefabInstance: {fileID: 1788724328569348704}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a665e90e3c439e447924b97c8483dddc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Weapon
---- !u!4 &951388006 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1585482109220504221, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
-  m_PrefabInstance: {fileID: 1788724328569348704}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1097421176
 GameObject:
   m_ObjectHideFlags: 0
@@ -516,9 +505,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!50 &1771307105 stripped
-Rigidbody2D:
-  m_CorrespondingSourceObject: {fileID: -1693649449036738333, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
+--- !u!4 &1259267390 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4437079697040956553, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
+  m_PrefabInstance: {fileID: 1788724328569348704}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1661958164 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 197097986737359635, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
+  m_PrefabInstance: {fileID: 1788724328569348704}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2055177254 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 394203009878249196, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
   m_PrefabInstance: {fileID: 1788724328569348704}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1788724328569348704
@@ -569,38 +568,46 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
       objectReference: {fileID: 0}
-    - target: {fileID: 2370948288711759443, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
-      propertyPath: rb
-      value: 
-      objectReference: {fileID: 1771307105}
-    - target: {fileID: 2370948288711759443, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
-      propertyPath: weapon
-      value: 
-      objectReference: {fileID: 949622930}
-    - target: {fileID: 2370948288711759443, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
-      propertyPath: moveSpeed
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 4448122019743956256, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
-      propertyPath: m_Color.a
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 8187547913064168229, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
       propertyPath: m_Name
       value: player_ship
       objectReference: {fileID: 0}
     - target: {fileID: 8352191119729558501, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
-      propertyPath: firePoint
+      propertyPath: firePoint1
       value: 
-      objectReference: {fileID: 951388006}
+      objectReference: {fileID: 2055177254}
+    - target: {fileID: 8352191119729558501, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
+      propertyPath: firePoint2
+      value: 
+      objectReference: {fileID: 1259267390}
+    - target: {fileID: 8352191119729558501, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
+      propertyPath: firePoint3
+      value: 
+      objectReference: {fileID: 57701046}
+    - target: {fileID: 8352191119729558501, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
+      propertyPath: firePoint4
+      value: 
+      objectReference: {fileID: 1661958164}
     - target: {fileID: 8352191119729558501, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
       propertyPath: bulletPrefab
       value: 
-      objectReference: {fileID: 8221531003552519707, guid: 67258dc5cee72b54cba1e687325138a1, type: 3}
-    - target: {fileID: 8916023574694943641, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.0409
+      objectReference: {fileID: 6260384030626266901, guid: 8deb8323ee33d7a40bd97b075c2f482c, type: 3}
+    - target: {fileID: 8352191119729558501, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
+      propertyPath: rifleEquipped
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8352191119729558501, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
+      propertyPath: rifleBulletPrefab
+      value: 
+      objectReference: {fileID: 6260384030626266901, guid: 8deb8323ee33d7a40bd97b075c2f482c, type: 3}
+    - target: {fileID: 8352191119729558501, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
+      propertyPath: machinegunEquipped
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8352191119729558501, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
+      propertyPath: shotgunBulletPrefab
+      value: 
+      objectReference: {fileID: 8221531003552519707, guid: 67258dc5cee72b54cba1e687325138a1, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

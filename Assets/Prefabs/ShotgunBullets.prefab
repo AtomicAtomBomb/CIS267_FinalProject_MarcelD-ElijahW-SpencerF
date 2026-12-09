@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -6831180786358654453}
   - component: {fileID: -5833542069143544284}
   m_Layer: 0
-  m_Name: Bullet
+  m_Name: ShotgunBullets
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
