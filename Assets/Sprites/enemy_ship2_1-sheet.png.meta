@@ -43,7 +43,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -81,7 +81,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -109,20 +109,20 @@ TextureImporter:
       name: enemy_ship2_1-sheet_0
       rect:
         serializedVersion: 2
-        x: 18
-        y: 3
-        width: 13
-        height: 36
+        x: 0
+        y: 0
+        width: 50
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 19462dccb1303a140800000000000000
-      internalID: 4729627451604493457
+      spriteID: 01418bd5545610a4fb97d67dcaf12122
+      internalID: -1862934150
       vertices: []
       indices: 
       edges: []
@@ -131,20 +131,20 @@ TextureImporter:
       name: enemy_ship2_1-sheet_1
       rect:
         serializedVersion: 2
-        x: 68
-        y: 2
-        width: 13
-        height: 37
+        x: 50
+        y: 0
+        width: 50
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 541ae8ba39daffa70800000000000000
-      internalID: 8862993441438474565
+      spriteID: 1419a8094ef448f4187176f5aa811e4d
+      internalID: 415793582
       vertices: []
       indices: 
       edges: []
@@ -153,20 +153,20 @@ TextureImporter:
       name: enemy_ship2_1-sheet_2
       rect:
         serializedVersion: 2
-        x: 118
-        y: 2
-        width: 13
-        height: 37
+        x: 100
+        y: 0
+        width: 50
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 31bb2d62145de14f0800000000000000
-      internalID: -856012403352880365
+      spriteID: 8f9c518f5fe60b9449e828c3b8aa0605
+      internalID: 744893426
       vertices: []
       indices: 
       edges: []
@@ -175,7 +175,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 976cb5c2e39b134429e70105407209a8
     internalID: 0
     vertices: []
     indices: 
@@ -183,11 +183,13 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":50.0,"y":50.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":1,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      enemy_ship2_1-sheet_0: 4729627451604493457
-      enemy_ship2_1-sheet_1: 8862993441438474565
-      enemy_ship2_1-sheet_2: -856012403352880365
+      enemy_ship2_1-sheet_0: -1862934150
+      enemy_ship2_1-sheet_1: 415793582
+      enemy_ship2_1-sheet_2: 744893426
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
