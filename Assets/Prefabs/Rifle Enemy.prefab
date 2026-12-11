@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3508288082758518285}
   - component: {fileID: 299511160722723328}
   - component: {fileID: 1931812627628502691}
+  - component: {fileID: -8201741342204166188}
   m_Layer: 0
   m_Name: Rifle Enemy
   m_TagString: Untagged
@@ -211,3 +212,15 @@ PolygonCollider2D:
       - {x: 0.1208015, y: 0.035041925}
       - {x: 0.09328052, y: 0.07560111}
   m_UseDelaunayMesh: 1
+--- !u!114 &-8201741342204166188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6638248576850759129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b0ddb18878d58947aa4c2c6dd1347c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RifleEnemy

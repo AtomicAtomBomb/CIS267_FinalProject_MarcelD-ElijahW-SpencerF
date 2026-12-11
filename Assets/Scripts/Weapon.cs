@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class Weapon : MonoBehaviour
 {
@@ -13,8 +14,18 @@ public class Weapon : MonoBehaviour
     public bool rifleEquipped = true;
     public bool machinegunEquipped = false;
     public bool shotgunEquipped = false;
+    public AudioSource audioSource;
+    public AudioClip rifleSound;
+    public AudioClip enemyHit;
+    [SerializeField] private Animator animator;
+    private bool firingWeapon = false;
 
     public float nextFireTime = 0f;
+
+    void Start()
+    {
+        audioSource = gameObject.GetComponent<AudioSource>();
+    }
 
     private void Update()
     {
@@ -29,6 +40,7 @@ public class Weapon : MonoBehaviour
             if (Input.GetMouseButtonDown(0))
             {
                 rifleFire();
+                audioSource.PlayOneShot(rifleSound);
             }
         }
 
