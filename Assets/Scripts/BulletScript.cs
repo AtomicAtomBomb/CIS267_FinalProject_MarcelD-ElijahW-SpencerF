@@ -11,10 +11,25 @@ public class BulletScript : MonoBehaviour
     public float timeToLiveBullets = 2f;
     public Rigidbody2D rb;
     public SpriteRenderer sr;
+    public float damage = 25f;
 
     void Start()
     {
         audioSource = gameObject.GetComponent<AudioSource>();
+
+        //check power boost
+        GameObject player = GameObject.FindWithTag("player_ship");
+
+        if (player != null)
+        {
+            PlayerPowerUps powerUps = player.GetComponentInParent<PlayerPowerUps>();
+
+            if (powerUps != null)
+            {
+                damage *= powerUps.damageMultiplier;
+            }
+        }
+
         Destroy(gameObject, timeToLiveBullets);
     }
 
@@ -25,6 +40,14 @@ public class BulletScript : MonoBehaviour
             audioSource.PlayOneShot(enemyHit);
             rb.bodyType = RigidbodyType2D.Static;
             sr.color = Color.yellow;
+
+            //damage enemy
+            EnemyHealth enemyHealth = collision.gameObject.GetComponentInParent<EnemyHealth>();
+
+            if (enemyHealth != null)
+            {
+                enemyHealth.TakeDamage(damage);
+            }
         }
     }
 

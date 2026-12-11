@@ -8,9 +8,9 @@ public class ScrapPickup : MonoBehaviour
     //pickup scrap
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("player_ship"))
         {
-            PlayerInventory inventory = other.GetComponent<PlayerInventory>();
+            PlayerInventory inventory = other.GetComponentInParent<PlayerInventory>();
 
             if (inventory != null)
             {

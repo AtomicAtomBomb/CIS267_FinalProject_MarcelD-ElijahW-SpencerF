@@ -61,6 +61,15 @@ public class RammingEnemy : MonoBehaviour
         if (collision.gameObject.CompareTag("player_ship"))
         {
             Debug.Log("ramming enemy hit player");
+
+            //damage player
+            PlayerHealth playerHealth = collision.gameObject.GetComponentInParent<PlayerHealth>();
+
+            if (playerHealth != null)
+            {
+                playerHealth.TakeDamage(ramDamage);
+            }
+
             playerHit = true;
         }
     }

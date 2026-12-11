@@ -13,9 +13,11 @@ GameObject:
   - component: {fileID: 792647803622516818}
   - component: {fileID: 695708447300955208}
   - component: {fileID: 2301345996427937065}
+  - component: {fileID: 5365946535280321125}
+  - component: {fileID: 2294531841103689433}
   m_Layer: 0
   m_Name: Minigun Enemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -201,3 +203,37 @@ PolygonCollider2D:
       - {x: 0.036239017, y: 0.037181914}
       - {x: 0.02169907, y: 0.121599644}
   m_UseDelaunayMesh: 1
+--- !u!114 &5365946535280321125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6095749343167333309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a47871b538132144a9c74bbbd4707a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHealth: 100
+  currentHealth: 0
+--- !u!114 &2294531841103689433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6095749343167333309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04a90a97ce29e1940aa936ca43d41f08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDrops
+  scrapPrefab: {fileID: 2128088382530749728, guid: bf7b5b2db275c3240a52097752197c8f, type: 3}
+  healthPrefab: {fileID: 250073184369005418, guid: a86497c48df3fc4469725b64ce5f50f4, type: 3}
+  powerPrefab: {fileID: 6920798100459031977, guid: 82024a5a85061b844947ce0574374388, type: 3}
+  shieldPrefab: {fileID: 8943655076902263382, guid: 51c59f7276c580f43bcba5fc186abd42, type: 3}
+  speedPrefab: {fileID: 5997200595086647325, guid: 45436040deb7dfb4494b6f212ded3ae6, type: 3}
+  scrapChance: 0.6
+  healthChance: 0.15
+  powerUpChance: 0.15

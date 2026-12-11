@@ -8,9 +8,9 @@ public class HealthPickup : MonoBehaviour
     //pickup health
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("player_ship"))
         {
-            PlayerHealth health = other.GetComponent<PlayerHealth>();
+            PlayerHealth health = other.GetComponentInParent<PlayerHealth>();
 
             if (health != null)
             {

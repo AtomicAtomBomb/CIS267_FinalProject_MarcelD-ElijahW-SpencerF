@@ -9,14 +9,18 @@ public class PowerPickup : MonoBehaviour
     //pickup power
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("player_ship"))
         {
-            PlayerPowerUps powerUps = other.GetComponent<PlayerPowerUps>();
+            PlayerInventory inventory = other.GetComponentInParent<PlayerInventory>();
 
-            if (powerUps != null)
+            if (inventory != null)
             {
-                powerUps.AddPowerBoost(damageMultiplier, duration);
-                Destroy(gameObject);
+                bool added = inventory.AddPowerUp("Power");
+
+                if (added)
+                {
+                    Destroy(gameObject);
+                }
             }
         }
     }

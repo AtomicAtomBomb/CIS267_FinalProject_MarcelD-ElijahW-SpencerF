@@ -8,6 +8,57 @@ public class PlayerPowerUps : MonoBehaviour
     public float damageMultiplier = 1f;
     public float speedMultiplier = 1f;
 
+    //powerup settings
+    public float powerMultiplier = 2f;
+    public float speedBoostMultiplier = 1.5f;
+    public float powerUpDuration = 10f;
+
+    //shield bubble
+    public GameObject shieldBubble;
+
+    private PlayerInventory inventory;
+
+    void Start()
+    {
+        inventory = GetComponent<PlayerInventory>();
+
+        //hide shield
+        if (shieldBubble != null)
+        {
+            shieldBubble.SetActive(false);
+        }
+    }
+
+    void Update()
+    {
+        //use powerup
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            UsePowerUp();
+        }
+    }
+
+    //use stored powerup
+    void UsePowerUp()
+    {
+        if (inventory == null) return;
+
+        string powerUp = inventory.UsePowerUp();
+
+        if (powerUp == "Power")
+        {
+            AddPowerBoost(powerMultiplier, powerUpDuration);
+        }
+        else if (powerUp == "Shield")
+        {
+            AddShield(powerUpDuration);
+        }
+        else if (powerUp == "Speed")
+        {
+            AddSpeedBoost(speedBoostMultiplier, powerUpDuration);
+        }
+    }
+
     //power boost
     public void AddPowerBoost(float multiplier, float duration)
     {
@@ -30,8 +81,20 @@ public class PlayerPowerUps : MonoBehaviour
     IEnumerator Shield(float duration)
     {
         shieldActive = true;
+
+        if (shieldBubble != null)
+        {
+            shieldBubble.SetActive(true);
+        }
+
         yield return new WaitForSeconds(duration);
+
         shieldActive = false;
+
+        if (shieldBubble != null)
+        {
+            shieldBubble.SetActive(false);
+        }
     }
 
     //speed boost

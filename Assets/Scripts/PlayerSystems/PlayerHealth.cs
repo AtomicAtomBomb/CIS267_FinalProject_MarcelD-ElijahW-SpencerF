@@ -6,14 +6,23 @@ public class PlayerHealth : MonoBehaviour
     public float maxHealth = 100f;
     public float currentHealth;
 
+    private PlayerPowerUps powerUps;
+
     void Start()
     {
         currentHealth = maxHealth;
+        powerUps = GetComponent<PlayerPowerUps>();
     }
 
     //take damage
     public void TakeDamage(float damage)
     {
+        //check shield
+        if (powerUps != null && powerUps.shieldActive)
+        {
+            return;
+        }
+
         currentHealth -= damage;
 
         if (currentHealth <= 0)

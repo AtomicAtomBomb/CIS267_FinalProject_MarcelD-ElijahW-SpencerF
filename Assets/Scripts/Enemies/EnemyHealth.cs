@@ -26,6 +26,13 @@ public class EnemyHealth : MonoBehaviour
     //destroy enemy
     void Die()
     {
+        EnemyDrops drops = GetComponent<EnemyDrops>();
+
+        if (drops != null)
+        {
+            drops.DropCollectible();
+        }
+
         Destroy(gameObject);
     }
 }

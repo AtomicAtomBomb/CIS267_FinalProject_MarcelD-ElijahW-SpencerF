@@ -6,11 +6,23 @@ public class PlayerController : MonoBehaviour
     public Rigidbody2D rb;
     public Weapon weapon;
     private bool sprinting = false;
+    private PlayerPowerUps powerUps;
 
     Vector2 moveDirection;
     Vector2 mousePosition;
 
     [SerializeField] private Animator animator;
+
+    void Start()
+    {
+        //get powerups
+        powerUps = GetComponentInChildren<PlayerPowerUps>();
+
+        if (powerUps == null)
+        {
+            powerUps = GetComponentInParent<PlayerPowerUps>();
+        }
+    }
 
     // Update is called once per frame
     void Update()
@@ -25,7 +37,14 @@ public class PlayerController : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(moveDirection.x * moveSpeed, moveDirection.y * moveSpeed);
+        float currentSpeed = moveSpeed;
+
+        if (powerUps != null)
+        {
+            currentSpeed *= powerUps.speedMultiplier;
+        }
+
+        rb.linearVelocity = new Vector2(moveDirection.x * currentSpeed, moveDirection.y * currentSpeed);
 
         Vector2 aimDirection = mousePosition - rb.position;
         float aimAngle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg - 90f;

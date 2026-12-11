@@ -9,14 +9,18 @@ public class SpeedPickup : MonoBehaviour
     //pickup speed
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("player_ship"))
         {
-            PlayerPowerUps powerUps = other.GetComponent<PlayerPowerUps>();
+            PlayerInventory inventory = other.GetComponentInParent<PlayerInventory>();
 
-            if (powerUps != null)
+            if (inventory != null)
             {
-                powerUps.AddSpeedBoost(speedMultiplier, duration);
-                Destroy(gameObject);
+                bool added = inventory.AddPowerUp("Speed");
+
+                if (added)
+                {
+                    Destroy(gameObject);
+                }
             }
         }
     }
