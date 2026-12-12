@@ -15,17 +15,21 @@ public class PowerUpDisplay : MonoBehaviour
     public Sprite shieldSprite;
     public Sprite speedSprite;
 
+    //alpha settings
+    public float selectedAlpha = 225f / 255f;
+    public float unselectedAlpha = 155f / 255f;
+
     void Update()
     {
         if (inventory == null) return;
 
         //update icons
-        UpdateIcon(icon1, inventory.powerUp1);
-        UpdateIcon(icon2, inventory.powerUp2);
+        UpdateIcon(icon1, inventory.powerUp1, selectedAlpha);
+        UpdateIcon(icon2, inventory.powerUp2, unselectedAlpha);
     }
 
     //set powerup icon
-    void UpdateIcon(Image icon, string powerUp)
+    void UpdateIcon(Image icon, string powerUp, float alpha)
     {
         if (icon == null) return;
 
@@ -48,5 +52,10 @@ public class PowerUpDisplay : MonoBehaviour
 
         //hide empty icon
         icon.enabled = icon.sprite != null;
+
+        //set transparency
+        Color color = icon.color;
+        color.a = alpha;
+        icon.color = color;
     }
 }
