@@ -188,6 +188,8 @@ MonoBehaviour:
   timeToLiveBullets: 2
   rb: {fileID: 2511886148645632375}
   sr: {fileID: 6480943551346318062}
+  bc: {fileID: 3472679462921400127}
+  damage: 25
 --- !u!82 &-7033040534841828652
 AudioSource:
   m_ObjectHideFlags: 0

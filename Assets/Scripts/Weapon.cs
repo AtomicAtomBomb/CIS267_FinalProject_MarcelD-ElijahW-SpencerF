@@ -18,7 +18,6 @@ public class Weapon : MonoBehaviour
     public AudioClip rifleSound;
     public AudioClip enemyHit;
     [SerializeField] private Animator animator;
-    private bool firingWeapon = false;
 
     public float nextFireTime = 0f;
 

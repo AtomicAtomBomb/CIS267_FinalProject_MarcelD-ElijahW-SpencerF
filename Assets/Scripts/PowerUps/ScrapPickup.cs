@@ -12,11 +12,16 @@ public class ScrapPickup : MonoBehaviour
         {
             PlayerInventory inventory = other.GetComponentInParent<PlayerInventory>();
 
-            if (inventory != null)
+            if (inventory.isFull == true && inventory != null)
+            {
+                other.enabled = false;
+            }
+
+            else if (inventory.isFull == false && inventory != null)
             {
                 inventory.AddScrap(scrapAmount);
                 Destroy(gameObject);
-            }
+            }   
         }
     }
 }

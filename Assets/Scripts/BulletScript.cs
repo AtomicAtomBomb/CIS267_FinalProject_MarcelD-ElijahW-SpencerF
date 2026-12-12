@@ -11,6 +11,7 @@ public class BulletScript : MonoBehaviour
     public float timeToLiveBullets = 2f;
     public Rigidbody2D rb;
     public SpriteRenderer sr;
+    public BoxCollider2D bc;
     public float damage = 25f;
 
     void Start()
@@ -40,6 +41,7 @@ public class BulletScript : MonoBehaviour
             audioSource.PlayOneShot(enemyHit);
             rb.bodyType = RigidbodyType2D.Static;
             sr.color = Color.yellow;
+            bc.enabled = false;
 
             //damage enemy
             EnemyHealth enemyHealth = collision.gameObject.GetComponentInParent<EnemyHealth>();
