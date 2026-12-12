@@ -1,3 +1,4 @@
+//using System.Numerics;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -7,17 +8,19 @@ public class PlayerController : MonoBehaviour
     public Weapon weapon;
     private bool sprinting = false;
     private PlayerPowerUps powerUps;
+    private GameObject camera;
 
     Vector2 moveDirection;
     Vector2 mousePosition;
 
     [SerializeField] private Animator animator;
 
+
     void Start()
     {
         //get powerups
         powerUps = GetComponentInChildren<PlayerPowerUps>();
-
+        camera = GameObject.Find("Main Camera");
         if (powerUps == null)
         {
             powerUps = GetComponentInParent<PlayerPowerUps>();
@@ -34,6 +37,7 @@ public class PlayerController : MonoBehaviour
         mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         AnimateShip(moveDirection.magnitude);
         TrySprint();
+        camera.transform.position = new Vector3(transform.position.x, transform.position.y, camera.transform.position.z);
     }
     private void FixedUpdate()
     {

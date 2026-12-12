@@ -175,6 +175,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   rifleBulletPrefab: {fileID: 6260384030626266901, guid: 8deb8323ee33d7a40bd97b075c2f482c, type: 3}
   shotgunBulletPrefab: {fileID: 8221531003552519707, guid: 67258dc5cee72b54cba1e687325138a1, type: 3}
+  bombPrefab: {fileID: 0}
   firePoint1: {fileID: 394203009878249196}
   firePoint2: {fileID: 4437079697040956553}
   firePoint3: {fileID: 1795147795199459304}
@@ -186,9 +187,15 @@ MonoBehaviour:
   shotgunEquipped: 0
   audioSource: {fileID: 683381300803085821}
   rifleSound: {fileID: 8300000, guid: f516eca916bd8af4ab99160aefa9ca6c, type: 3}
+  minigunSound: {fileID: 0}
+  shotgunSound: {fileID: 0}
   enemyHit: {fileID: 8300000, guid: de2628fc17e89824cacaee133ba0883f, type: 3}
   animator: {fileID: 0}
   nextFireTime: 0
+  rifleCooldown: 0.25
+  minigunCooldown: 0.05
+  shotgunCooldown: 0.75
+  bombCooldown: 1.5
 --- !u!82 &683381300803085821
 AudioSource:
   m_ObjectHideFlags: 0
@@ -412,7 +419,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
   m_LocalPosition: {x: -0.2, y: 0.55, z: 0}
-  m_LocalScale: {x: 15.161722, y: 15.161722, z: 15.161722}
+  m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8916023574694943641}
@@ -558,6 +565,9 @@ MonoBehaviour:
   scrap: 0
   powerUp1: 
   powerUp2: 
+  inventory: {fileID: 0}
+  scrapCollider: {fileID: 0}
+  isFull: 0
 --- !u!114 &2214505263255717419
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -572,6 +582,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
   currentHealth: 0
+  explosionPrefab: {fileID: 0}
+  gameOverMenu: {fileID: 0}
 --- !u!114 &6357295184576693504
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -590,3 +602,7 @@ MonoBehaviour:
   powerMultiplier: 2
   speedBoostMultiplier: 1.5
   powerUpDuration: 10
+  powerTimeLeft: 0
+  shieldTimeLeft: 0
+  speedTimeLeft: 0
+  shieldBubble: {fileID: 0}
