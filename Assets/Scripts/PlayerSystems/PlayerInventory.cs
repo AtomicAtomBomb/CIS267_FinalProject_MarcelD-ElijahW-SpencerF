@@ -115,4 +115,17 @@ public class PlayerInventory : MonoBehaviour
             }
         }
     }
+
+    //swap powerups
+    public void SwapPowerUps()
+    {
+        if (powerUp1 == "" || powerUp2 == "")
+        {
+            return;
+        }
+
+        string temp = powerUp1;
+        powerUp1 = powerUp2;
+        powerUp2 = temp;
+    }
 }

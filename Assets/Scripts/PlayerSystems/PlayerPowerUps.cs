@@ -36,6 +36,12 @@ public class PlayerPowerUps : MonoBehaviour
         {
             UsePowerUp();
         }
+
+        //swap powerups
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            inventory.SwapPowerUps();
+        }
     }
 
     //use stored powerup
