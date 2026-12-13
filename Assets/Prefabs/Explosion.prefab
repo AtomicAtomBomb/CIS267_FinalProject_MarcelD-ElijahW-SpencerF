@@ -134,4 +134,4 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 397596cd74fb40a46837d5c656eda28d, type: 3}
   - {fileID: 8300000, guid: e12beb4f5e1749d4dae89c56c1d11f11, type: 3}
   - {fileID: 8300000, guid: c8f28ed7b664f564cbcac069ea888e20, type: 3}
-  lifetime: 2
+  lifetime: 0.5

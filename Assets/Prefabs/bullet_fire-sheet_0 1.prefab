@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4764388846917898540}
   - component: {fileID: 3395231581316802635}
+  - component: {fileID: 5043403174480327723}
   m_Layer: 0
   m_Name: bullet_fire-sheet_0 1
   m_TagString: Untagged
@@ -92,3 +93,15 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &5043403174480327723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 729500883461601378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49cbb4ddc27dacc47b208746d4866318, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EffectScript
