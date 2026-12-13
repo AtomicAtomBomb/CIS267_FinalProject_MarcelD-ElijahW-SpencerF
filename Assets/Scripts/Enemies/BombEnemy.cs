@@ -5,12 +5,30 @@ public class BombEnemy : MonoBehaviour
     //enemy settings
     public float moveSpeed = 7f;
     public Transform player;
+    private float ramDamage = 1f;
 
     //bomb settings
     public GameObject bombPrefab;
     public float bombRate = 2f;
 
     private float nextBombTime;
+    //audio
+    public AudioSource audioSource;
+    public AudioClip shotgunSound;
+    public AudioClip hitSound;
+    //animation
+    public Transform fireAnimationPoint;
+    [SerializeField] private GameObject fireEffectPrefab;
+    void Start()
+    {
+        GameObject playerObject = GameObject.FindWithTag("player_ship");
+        //audioSource = gameObject.GetComponent<AudioSource>();
+
+        if (playerObject != null)
+        {
+            player = playerObject.transform;
+        }
+    }
 
     void Update()
     {
@@ -38,5 +56,33 @@ public class BombEnemy : MonoBehaviour
         if (bombPrefab == null) return;
 
         Instantiate(bombPrefab, transform.position, Quaternion.identity);
+        playFireEffect(0.3f);
+        audioSource.PlayOneShot(shotgunSound);
     }
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("player_ship"))
+        {
+            Debug.Log("ramming enemy hit player");
+
+            //damage player
+            PlayerHealth playerHealth = collision.gameObject.GetComponentInParent<PlayerHealth>();
+
+            if (playerHealth != null)
+            {
+                playerHealth.TakeDamage(ramDamage);
+            }
+            playFireEffect(0.35f);
+            audioSource.PlayOneShot(hitSound);
+            //playerHit = true;
+        }
+    }
+    private void playFireEffect(float scale)
+    {
+        GameObject fireEffect = Instantiate(fireEffectPrefab, fireAnimationPoint.position, fireAnimationPoint.rotation);
+        fireEffect.transform.localScale = new Vector3(scale, scale, 1f);
+        fireEffect.GetComponent<Animator>().Play("bullet_fire_effect");
+        Destroy(fireEffect, 0.25f);
+    }
+
 }
