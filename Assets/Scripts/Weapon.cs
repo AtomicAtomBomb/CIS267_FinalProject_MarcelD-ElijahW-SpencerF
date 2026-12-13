@@ -10,7 +10,6 @@ public class Weapon : MonoBehaviour
     public Transform firePoint1;
     public Transform firePoint2;
     public Transform firePoint3;
-    public Transform firePoint4;
     public float fireForce = 20f;
     public float fireRate = 0.02f;
     public bool rifleEquipped = true;
@@ -129,11 +128,9 @@ public class Weapon : MonoBehaviour
         GameObject shotgunBullet1 = Instantiate(shotgunBulletPrefab, firePoint1.position, firePoint1.rotation);
         GameObject shotgunBullet2 = Instantiate(shotgunBulletPrefab, firePoint2.position, firePoint2.rotation);
         GameObject shotgunBullet3 = Instantiate(shotgunBulletPrefab, firePoint3.position, firePoint3.rotation);
-        GameObject shotgunBullet4 = Instantiate(shotgunBulletPrefab, firePoint4.position, firePoint4.rotation);
         shotgunBullet1.GetComponent<Rigidbody2D>().AddForce(firePoint1.up * fireForce, ForceMode2D.Impulse);
         shotgunBullet2.GetComponent<Rigidbody2D>().AddForce(firePoint2.up * fireForce, ForceMode2D.Impulse);
         shotgunBullet3.GetComponent<Rigidbody2D>().AddForce(firePoint3.up * fireForce, ForceMode2D.Impulse);
-        shotgunBullet4.GetComponent<Rigidbody2D>().AddForce(firePoint4.up * fireForce, ForceMode2D.Impulse);
     }
 
     //fire bomb

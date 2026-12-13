@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 8136000752080826960}
   - component: {fileID: -7033040534841828652}
   - component: {fileID: 8166272149920112893}
-  - component: {fileID: -8161599169942136660}
   m_Layer: 0
   m_Name: RifleBullets
   m_TagString: Untagged
@@ -189,8 +188,9 @@ MonoBehaviour:
   timeToLiveBullets: 2
   rb: {fileID: 2511886148645632375}
   sr: {fileID: 6480943551346318062}
-  bc: {fileID: 3472679462921400127}
+  coll: {fileID: 3472679462921400127}
   damage: 25
+  animator: {fileID: 8166272149920112893}
 --- !u!82 &-7033040534841828652
 AudioSource:
   m_ObjectHideFlags: 0
@@ -203,7 +203,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -310,19 +310,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &-8161599169942136660
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6260384030626266901}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d7fca8ac3a98fc47a1b24530553fc27, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BulletAnimation
-  animator: {fileID: 8166272149920112893}
 --- !u!1 &7032988855307113914
 GameObject:
   m_ObjectHideFlags: 0
@@ -339,7 +326,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5495213469388578844
 Transform:
   m_ObjectHideFlags: 0

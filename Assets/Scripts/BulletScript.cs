@@ -11,8 +11,9 @@ public class BulletScript : MonoBehaviour
     public float timeToLiveBullets = 2f;
     public Rigidbody2D rb;
     public SpriteRenderer sr;
-    public BoxCollider2D bc;
+    public Collider2D coll;
     public float damage = 25f;
+    [SerializeField] private Animator animator;
 
     void Start()
     {
@@ -38,10 +39,13 @@ public class BulletScript : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            audioSource.PlayOneShot(enemyHit);
             rb.bodyType = RigidbodyType2D.Static;
             sr.color = Color.yellow;
-            bc.enabled = false;
+            coll.enabled = false;
+            audioSource.PlayOneShot(enemyHit);
+            animator.Play("bullet_fire_effect");
+
+            Debug.Log("Bullet Gone");
 
             //damage enemy
             EnemyHealth enemyHealth = collision.gameObject.GetComponentInParent<EnemyHealth>();
