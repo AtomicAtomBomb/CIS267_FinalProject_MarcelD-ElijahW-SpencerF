@@ -22,6 +22,13 @@ public class RammingEnemy : MonoBehaviour
 
     void Start()
     {
+        //increase damage based on round
+        EnemyDifficulty difficulty = FindAnyObjectByType<EnemyDifficulty>();
+
+        if (difficulty != null)
+        {
+            ramDamage *= difficulty.GetDamageMultiplier();
+        }
         if (player == null)
         {
             GameObject playerShip = GameObject.FindWithTag("Player");

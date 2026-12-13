@@ -15,6 +15,14 @@ public class EnemyBomb : MonoBehaviour
 
     void Start()
     {
+        //increase damage based on round
+        EnemyDifficulty difficulty = FindAnyObjectByType<EnemyDifficulty>();
+
+        if (difficulty != null)
+        {
+            damage *= difficulty.GetDamageMultiplier();
+        }
+
         //explode after time
         Invoke(nameof(Explode), lifetime);
     }

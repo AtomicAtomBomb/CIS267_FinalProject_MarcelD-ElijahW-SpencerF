@@ -1,4 +1,3 @@
-//using System.Numerics;
 using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
@@ -13,6 +12,31 @@ public class EnemyHealth : MonoBehaviour
     //set starting health
     void Start()
     {
+        EnemyDifficulty difficulty = FindAnyObjectByType<EnemyDifficulty>();
+
+        //check difficulty system
+        if (difficulty == null)
+        {
+            Debug.LogWarning("EnemyDifficulty not found!");
+        }
+        else
+        {
+            Debug.Log("EnemyDifficulty found! Round: " + difficulty.currentRound);
+        }
+
+        if (difficulty != null)
+        {
+            //increase mothership health faster
+            if (GetComponent<MothershipEnemy>() != null)
+            {
+                maxHealth *= 1f + (difficulty.currentRound - 1) * 0.30f;
+            }
+            else
+            {
+                maxHealth *= difficulty.GetHealthMultiplier();
+            }
+        }
+
         currentHealth = maxHealth;
     }
 
@@ -35,6 +59,12 @@ public class EnemyHealth : MonoBehaviour
         if (drops != null)
         {
             drops.DropCollectible();
+        }
+
+        //update enemy population
+        if (GetComponent<MothershipEnemy>() == null)
+        {
+            MothershipEnemy.EnemyDestroyed();
         }
 
         //notify round system

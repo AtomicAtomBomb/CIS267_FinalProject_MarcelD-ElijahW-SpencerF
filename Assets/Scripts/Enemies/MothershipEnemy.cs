@@ -10,144 +10,114 @@ public class MothershipEnemy : MonoBehaviour
     [SerializeField] private GameObject minigun_enemy;
     [SerializeField] private GameObject bombing_enemy;
     [SerializeField] private GameObject ramming_enemy;
-    [SerializeField] private GameObject mothership_enemy;
+
     public Transform spawnPoint1;
     public Transform spawnPoint2;
     public float spawnRate = 5f;
 
-    //shooting
-    public GameObject bulletPrefab;
-    public Transform firePoint;
-    public float fireRate = 2f;
-    public float bulletForce = 15f;
+    //enemy limit
+    public int maxEnemies = 30;
+    private static int activeEnemies = 0;
 
     private float nextSpawnTime;
-    private float nextFireTime;
-    //audio
-    public AudioSource audioSource;
-    public AudioClip rifleSound;
-    //public AudioClip minigunSound;
-    //public AudioClip shotgunSound;
-    public AudioClip hitSound;
-    //animation
-    public Transform fireAnimationPoint;
-    [SerializeField] private GameObject fireEffectPrefab;
+    private EnemyDifficulty difficulty;
+    private float startingSpawnRate;
 
     void Start()
     {
         GameObject playerObject = GameObject.FindWithTag("player_ship");
-        //audioSource = gameObject.GetComponent<AudioSource>();
 
         if (playerObject != null)
         {
             player = playerObject.transform;
         }
+
+        //get difficulty settings
+        difficulty = FindAnyObjectByType<EnemyDifficulty>();
+        startingSpawnRate = spawnRate;
+
+        nextSpawnTime = Time.time + spawnRate;
     }
 
     void Update()
     {
-        if (player == null) return;
+        if (player == null)
+        {
+            return;
+        }
 
         //face player
         Vector2 direction = player.position - transform.position;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
+
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
 
         //spawn enemies
         if (Time.time >= nextSpawnTime)
         {
-            SpawnEnemy();
-            nextSpawnTime = Time.time + spawnRate;
-        }
+            if (activeEnemies < maxEnemies)
+            {
+                SpawnEnemy();
+            }
 
-        //shoot
-        if (Time.time >= nextFireTime)
-        {
-            Shoot();
-            nextFireTime = Time.time + fireRate;
+            if (difficulty != null)
+            {
+                spawnRate = difficulty.GetSpawnRate(startingSpawnRate);
+            }
+
+            nextSpawnTime = Time.time + spawnRate;
         }
     }
 
     //create enemy
     void SpawnEnemy()
     {
-        //if (enemyPrefab == null || spawnPoint1 == null) return;
-        int e = Random.Range(1, 5);
+        if (spawnPoint1 == null || spawnPoint2 == null)
+        {
+            return;
+        }
+
+        int chance = Random.Range(0, 100);
         GameObject enemy;
-        if (e == 1)
+
+        if (chance < 40)
         {
             enemy = rifle_enemy;
-            int s = Random.Range(1, 3);
-            if (s == 1)
-            {
-                Instantiate(enemy, spawnPoint1.position, Quaternion.identity);
-            }
-            else
-            {
-                Instantiate(enemy, spawnPoint2.position, Quaternion.identity);
-            }
         }
-        else if (e == 2)
+        else if (chance < 60)
         {
             enemy = minigun_enemy;
-            int s = Random.Range(1, 3);
-            if (s == 1)
-            {
-                Instantiate(enemy, spawnPoint1.position, Quaternion.identity);
-            }
-            else
-            {
-                Instantiate(enemy, spawnPoint2.position, Quaternion.identity);
-            }
         }
-        else if (e == 3)
+        else if (chance < 80)
         {
             enemy = bombing_enemy;
-            int s = Random.Range(1, 3);
-            if (s == 1)
-            {
-                Instantiate(enemy, spawnPoint1.position, Quaternion.identity);
-            }
-            else
-            {
-                Instantiate(enemy, spawnPoint2.position, Quaternion.identity);
-            }
         }
-        else if (e == 4)
+        else
         {
             enemy = ramming_enemy;
-            int s = Random.Range(1, 3);
-            if (s == 1)
-            {
-                Instantiate(enemy, spawnPoint1.position, Quaternion.identity);
-            }
-            else
-            {
-                Instantiate(enemy, spawnPoint2.position, Quaternion.identity);
-            }
         }
 
-    }
-
-    //fire bullet
-    void Shoot()
-    {
-        if (bulletPrefab == null || firePoint == null) return;
-
-        GameObject bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
-        Rigidbody2D rb = bullet.GetComponent<Rigidbody2D>();
-
-        if (rb != null)
+        if (enemy == null)
         {
-            rb.AddForce(firePoint.up * bulletForce, ForceMode2D.Impulse);
+            return;
         }
-        playFireEffect(0.2f);
-        audioSource.PlayOneShot(rifleSound);
+
+        //choose spawn point
+        Transform spawnPoint = Random.Range(0, 2) == 0 ? spawnPoint1 : spawnPoint2;
+
+        Instantiate(enemy, spawnPoint.position, Quaternion.identity);
+        activeEnemies++;
     }
-    private void playFireEffect(float scale) {
-        GameObject fireEffect = Instantiate(fireEffectPrefab, fireAnimationPoint.position, fireAnimationPoint.rotation);
-        fireEffect.transform.localScale = new Vector3(scale, scale, 1f);
-        fireEffect.GetComponent<Animator>().Play("bullet_fire_effect");
-        Destroy(fireEffect, 0.25f);
+
+    //remove defeated enemy from count
+    public static void EnemyDestroyed()
+    {
+        activeEnemies = Mathf.Max(0, activeEnemies - 1);
+    }
+
+    //increase spawn speed
+    public void IncreaseSpawnSpeed(float amount)
+    {
+        spawnRate = Mathf.Max(0.5f, spawnRate - amount);
     }
 }

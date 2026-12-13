@@ -1556,6 +1556,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 382032320}
   m_CullTransparentMesh: 1
+--- !u!1 &396918009
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 396918011}
+  - component: {fileID: 396918010}
+  m_Layer: 0
+  m_Name: EnemyDifficulty
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &396918010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396918009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aa75b16a315ad448a9a0af4b157e9fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDifficulty
+  currentRound: 1
+  healthIncrease: 0.2
+  damageIncrease: 0.1
+  spawnSpeedIncrease: 0.75
+  minimumSpawnRate: 1.5
+--- !u!4 &396918011
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396918009}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 39.00858, y: -1.97007, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &401644460
 GameObject:
   m_ObjectHideFlags: 0
@@ -2819,6 +2868,57 @@ PrefabInstance:
       addedObject: {fileID: 997333963}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 83127e0197d9e004eb34494b850bfe13, type: 3}
+--- !u!1 &722630214
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 722630216}
+  - component: {fileID: 722630215}
+  m_Layer: 0
+  m_Name: MothershipSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &722630215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722630214}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df7bd40ac34a1cc4899fdc04454030cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MothershipSpawner
+  mothershipPrefab: {fileID: 4917906384991035374, guid: ecd5dad3e6632e24390e13b72f24b451, type: 3}
+  player: {fileID: 0}
+  minSpawnDistance: 30
+  maxSpawnDistance: 45
+  startingMotherships: 1
+  additionalMothershipChance: 0.33
+  testRound: 1
+--- !u!4 &722630216
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722630214}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 39.00858, y: -1.97007, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &726852938
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3661,16 +3761,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96f555141e840f54393cf256a2f67e19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Level
-  rifle_enemy: {fileID: 6638248576850759129, guid: 5f7319fa194637a41b5f4bf5563073c7, type: 3}
-  minigun_enemy: {fileID: 6095749343167333309, guid: a69c2cac6573d67469bad32952bc1d16, type: 3}
-  bombing_enemy: {fileID: 3195388833274752333, guid: 3cf4b88ce77758846b2152e2acea206a, type: 3}
-  ramming_enemy: {fileID: 8764669607078082609, guid: 53826c1e7317c7b4b9ad47b93beb2fb2, type: 3}
-  mothership_enemy: {fileID: 4917906384991035374, guid: ecd5dad3e6632e24390e13b72f24b451, type: 3}
-  startingEnemies: 5
-  minEnemyIncrease: 3
-  maxEnemyIncrease: 5
-  spawnDelay: 1.5
-  spawnRange: 40
 --- !u!4 &1099152650
 Transform:
   m_ObjectHideFlags: 0
@@ -7800,3 +7890,5 @@ SceneRoots:
   - {fileID: 322027364}
   - {fileID: 1099152650}
   - {fileID: 2137553138}
+  - {fileID: 722630216}
+  - {fileID: 396918011}

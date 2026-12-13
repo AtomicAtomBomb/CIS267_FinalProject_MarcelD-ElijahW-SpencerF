@@ -23,6 +23,15 @@ public class EnemyBullet : MonoBehaviour
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
+
+        //increase damage based on round
+        EnemyDifficulty difficulty = FindAnyObjectByType<EnemyDifficulty>();
+
+        if (difficulty != null)
+        {
+            damage *= difficulty.GetDamageMultiplier();
+        }
+
         Destroy(gameObject, lifetime);
     }
 

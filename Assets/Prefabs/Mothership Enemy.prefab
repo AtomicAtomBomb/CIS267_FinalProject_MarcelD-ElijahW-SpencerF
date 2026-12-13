@@ -403,19 +403,9 @@ MonoBehaviour:
   minigun_enemy: {fileID: 6095749343167333309, guid: a69c2cac6573d67469bad32952bc1d16, type: 3}
   bombing_enemy: {fileID: 3195388833274752333, guid: 3cf4b88ce77758846b2152e2acea206a, type: 3}
   ramming_enemy: {fileID: 8764669607078082609, guid: 53826c1e7317c7b4b9ad47b93beb2fb2, type: 3}
-  mothership_enemy: {fileID: 4917906384991035374}
   spawnPoint1: {fileID: 8276158214582850279}
   spawnPoint2: {fileID: 2039921967021397290}
-  spawnRate: 5
-  bulletPrefab: {fileID: 6260384030626266901, guid: 8c91bd2531f8d2d408c80c89887caa75, type: 3}
-  firePoint: {fileID: 7447233922964296720}
-  fireRate: 2
-  bulletForce: 15
-  audioSource: {fileID: -4254198435847512295}
-  rifleSound: {fileID: 8300000, guid: f516eca916bd8af4ab99160aefa9ca6c, type: 3}
-  hitSound: {fileID: 8300000, guid: de2628fc17e89824cacaee133ba0883f, type: 3}
-  fireAnimationPoint: {fileID: 7447233922964296720}
-  fireEffectPrefab: {fileID: 3248690258476120840, guid: 3d9e2bad856af1e43a9cc8ca1f9ccde9, type: 3}
+  spawnRate: 8
 --- !u!1 &6534027899534913024
 GameObject:
   m_ObjectHideFlags: 0

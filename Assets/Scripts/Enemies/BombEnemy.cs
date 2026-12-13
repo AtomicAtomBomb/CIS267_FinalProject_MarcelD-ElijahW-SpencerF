@@ -21,6 +21,14 @@ public class BombEnemy : MonoBehaviour
     [SerializeField] private GameObject fireEffectPrefab;
     void Start()
     {
+        //increase damage based on round
+        EnemyDifficulty difficulty = FindAnyObjectByType<EnemyDifficulty>();
+
+        if (difficulty != null)
+        {
+            ramDamage *= difficulty.GetDamageMultiplier();
+        }
+
         GameObject playerObject = GameObject.FindWithTag("player_ship");
         //audioSource = gameObject.GetComponent<AudioSource>();
 
