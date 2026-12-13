@@ -226,6 +226,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b0ddb18878d58947aa4c2c6dd1347c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RifleEnemy
+  moveSpeed: 3
+  attackRange: 8
+  bulletPrefab: {fileID: 6260384030626266901, guid: 8c91bd2531f8d2d408c80c89887caa75, type: 3}
+  fireRate: 1.5
+  bulletOffset: 1
 --- !u!114 &679642278686327433
 MonoBehaviour:
   m_ObjectHideFlags: 0

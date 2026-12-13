@@ -33,6 +33,14 @@ public class EnemyHealth : MonoBehaviour
             drops.DropCollectible();
         }
 
+        //notify round system
+        Level level = FindAnyObjectByType<Level>();
+
+        if (level != null)
+        {
+            level.EnemyDefeated();
+        }
+
         Destroy(gameObject);
     }
 }

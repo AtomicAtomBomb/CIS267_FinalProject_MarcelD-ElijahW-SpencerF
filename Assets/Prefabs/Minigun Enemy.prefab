@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 2301345996427937065}
   - component: {fileID: 5365946535280321125}
   - component: {fileID: 2294531841103689433}
+  - component: {fileID: -7339398394912682975}
   m_Layer: 0
   m_Name: Minigun Enemy
   m_TagString: Enemy
@@ -237,3 +238,20 @@ MonoBehaviour:
   scrapChance: 0.6
   healthChance: 0.15
   powerUpChance: 0.15
+--- !u!114 &-7339398394912682975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6095749343167333309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a33f7b56a331e6541bfc3573c74f4d85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinigunEnemy
+  moveSpeed: 3
+  attackRange: 8
+  bulletPrefab: {fileID: 6260384030626266901, guid: 8c91bd2531f8d2d408c80c89887caa75, type: 3}
+  fireRate: 0.3
+  bulletOffset: 1
