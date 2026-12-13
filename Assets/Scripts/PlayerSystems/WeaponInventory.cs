@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class WeaponInventory : MonoBehaviour
 {
+    public PlayerInventory inventory;
     //weapon types
     public enum WeaponType
     {
@@ -20,8 +21,13 @@ public class WeaponInventory : MonoBehaviour
 
     void Start()
     {
+        inventory = GetComponent<PlayerInventory>();
         //start with rifle
         weapons[0] = WeaponType.Rifle;
+        //weapons[1] = WeaponType.Minigun;
+        //weapons[2] = WeaponType.Shotgun;
+        //weapons[3] = WeaponType.Bomb;
+
         selectedSlot = 0;
     }
 
@@ -32,15 +38,15 @@ public class WeaponInventory : MonoBehaviour
         {
             SelectWeapon(0);
         }
-        else if (Input.GetKeyDown(KeyCode.Alpha2))
+        else if (Input.GetKeyDown(KeyCode.Alpha2) && inventory.minigunPurchased == true)
         {
             SelectWeapon(1);
         }
-        else if (Input.GetKeyDown(KeyCode.Alpha3))
+        else if (Input.GetKeyDown(KeyCode.Alpha3) && inventory.shotgunPurchased == true)
         {
             SelectWeapon(2);
         }
-        else if (Input.GetKeyDown(KeyCode.Alpha4))
+        else if (Input.GetKeyDown(KeyCode.Alpha4) && inventory.bombPurchased == true)
         {
             SelectWeapon(3);
         }

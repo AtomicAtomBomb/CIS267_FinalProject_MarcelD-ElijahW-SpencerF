@@ -16,10 +16,20 @@ public class PlayerInventory : MonoBehaviour
     private bool gamePaused = false;
     public bool isFull = false;
 
+    public bool minigunPurchased = false;
+    public bool shotgunPurchased = false;
+    public bool bombPurchased = false;
+
     private GameObject[] invSlots;
+    public GameWonMenu gameWonMenu;
 
     void Start()
     {
+        minigunPurchased = PlayerPrefs.GetInt("MinigunUnlocked", 0) == 1;
+        shotgunPurchased = PlayerPrefs.GetInt("ShotgunUnlocked", 0) == 1;
+        bombPurchased = PlayerPrefs.GetInt("BombUnlocked", 0) == 1;
+
+
         Transform grid = inventory.transform.Find("InvBackground/Grid");
         invSlots = new GameObject[grid.childCount];
 
@@ -42,6 +52,15 @@ public class PlayerInventory : MonoBehaviour
         if (scrap == invSlots.Length)
         {
             isFull = true;
+
+            Debug.Log("All Scrap Collected");
+
+            if (gameWonMenu != null)
+            {
+                gameWonMenu.showGameWon();
+            }
+
+            Destroy(gameObject);
         }
     }
 
@@ -128,4 +147,26 @@ public class PlayerInventory : MonoBehaviour
         powerUp1 = powerUp2;
         powerUp2 = temp;
     }
+
+    public void purchaseMinigun()
+    {
+        scrap -= 8;
+        minigunPurchased = true;
+        PlayerPrefs.SetInt("MinigunUnlocked", 1);
+    }
+
+    public void purchaseShotgun()
+    {
+        scrap -= 12;
+        shotgunPurchased = true;
+        PlayerPrefs.SetInt("ShotgunUnlocked", 1);
+    }
+
+    public void purchaseBomb()
+    {
+        scrap -= 16;
+        bombPurchased = true;
+        PlayerPrefs.SetInt("BombUnlocked", 1);
+    }
+
 }
