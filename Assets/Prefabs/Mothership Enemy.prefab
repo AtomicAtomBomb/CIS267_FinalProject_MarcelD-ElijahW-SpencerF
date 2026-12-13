@@ -286,8 +286,8 @@ MonoBehaviour:
   powerPrefab: {fileID: 6920798100459031977, guid: 82024a5a85061b844947ce0574374388, type: 3}
   shieldPrefab: {fileID: 8943655076902263382, guid: 51c59f7276c580f43bcba5fc186abd42, type: 3}
   speedPrefab: {fileID: 5997200595086647325, guid: 45436040deb7dfb4494b6f212ded3ae6, type: 3}
-  scrapChance: 0.6
-  healthChance: 0.15
+  scrapChance: 0.25
+  healthChance: 0.25
   powerUpChance: 0.15
 --- !u!82 &-4254198435847512295
 AudioSource:
@@ -406,6 +406,7 @@ MonoBehaviour:
   spawnPoint1: {fileID: 8276158214582850279}
   spawnPoint2: {fileID: 2039921967021397290}
   spawnRate: 8
+  maxEnemies: 30
 --- !u!1 &6534027899534913024
 GameObject:
   m_ObjectHideFlags: 0

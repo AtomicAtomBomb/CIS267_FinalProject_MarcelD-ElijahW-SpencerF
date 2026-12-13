@@ -67,12 +67,15 @@ public class EnemyHealth : MonoBehaviour
             MothershipEnemy.EnemyDestroyed();
         }
 
-        //notify round system
-        Level level = FindAnyObjectByType<Level>();
-
-        if (level != null)
+        //notify round system when mothership dies
+        if (GetComponent<MothershipEnemy>() != null)
         {
-            level.EnemyDefeated();
+            Level level = FindAnyObjectByType<Level>();
+
+            if (level != null)
+            {
+                level.EnemyDefeated();
+            }
         }
 
         //spawn explosion

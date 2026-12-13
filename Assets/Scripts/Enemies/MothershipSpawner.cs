@@ -14,7 +14,7 @@ public class MothershipSpawner : MonoBehaviour
 
     //round settings
     public int startingMotherships = 1;
-    public float additionalMothershipChance = 0.33f;
+    public int roundsPerMothership = 3;
 
     private int currentRound = 1;
     private int mothershipCount;
@@ -86,19 +86,8 @@ public class MothershipSpawner : MonoBehaviour
     //prepare next round
     public void SetRound(int round)
     {
-        if (round <= currentRound)
-        {
-            return;
-        }
+        currentRound = Mathf.Max(1, round);
 
-        for (int i = currentRound; i < round; i++)
-        {
-            if (Random.value < additionalMothershipChance)
-            {
-                mothershipCount++;
-            }
-        }
-
-        currentRound = round;
+        mothershipCount = startingMotherships + (currentRound - 1) / roundsPerMothership;
     }
 }
