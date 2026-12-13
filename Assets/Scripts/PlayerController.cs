@@ -12,6 +12,9 @@ public class PlayerController : MonoBehaviour
 
     Vector2 moveDirection;
     Vector2 mousePosition;
+    //audio
+    public AudioSource audioSource;
+    public AudioClip thrusterSound;
 
     [SerializeField] private Animator animator;
 
@@ -74,11 +77,22 @@ public class PlayerController : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.LeftShift))
         {
+            if (sprinting == false)
+            {
+                audioSource.clip = thrusterSound;
+                audioSource.volume = 0.5f;
+                audioSource.loop = true;
+                audioSource.Play();
+            }
             sprinting = true;
             moveSpeed = 12f;
         }
         else
         {
+            if (sprinting == true)
+            {
+                audioSource.Stop();
+            }
             sprinting = false;
             moveSpeed = 5f;
         }

@@ -1,3 +1,4 @@
+//using System.Numerics;
 using UnityEngine;
 
 public class EnemyBullet : MonoBehaviour
@@ -9,10 +10,16 @@ public class EnemyBullet : MonoBehaviour
 
     //sound
     public AudioSource audioSource;
-    public AudioClip bulletHit;
+    public AudioClip sfx_bulletHit;
 
     private Vector2 direction;
-
+    public Rigidbody2D rb;
+    public SpriteRenderer sr;
+    public Collider2D coll;
+    //
+    [SerializeField] private Animator animator;
+    //
+    private bool bulletHit = false;
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
@@ -28,7 +35,10 @@ public class EnemyBullet : MonoBehaviour
     //move bullet
     void Update()
     {
-        transform.position += (Vector3)(direction * speed * Time.deltaTime);
+        if (bulletHit == false)
+        {
+            transform.position += (Vector3)(direction * speed * Time.deltaTime);
+        }
     }
 
     //damage player
@@ -38,15 +48,24 @@ public class EnemyBullet : MonoBehaviour
 
         if (playerHealth != null)
         {
+            bulletHit = true;
+            rb.bodyType = RigidbodyType2D.Static;
+            sr.color = Color.yellow;
+            coll.enabled = false;
+            //audioSource.PlayOneShot(enemyHit);
+            animator.Play("bullet_fire_effect");
+            transform.localScale = new Vector3(0.3f, 0.3f, 1f);
+            Debug.Log("Enemy Bullet Gone");
+
             playerHealth.TakeDamage(damage);
 
             //play hit sound
-            if (audioSource != null && bulletHit != null)
+            if (audioSource != null && sfx_bulletHit != null)
             {
-                audioSource.PlayOneShot(bulletHit);
+                audioSource.PlayOneShot(sfx_bulletHit);
             }
 
-            Destroy(gameObject, 0.2f);
+            Destroy(gameObject, 0.25f);
         }
     }
 }

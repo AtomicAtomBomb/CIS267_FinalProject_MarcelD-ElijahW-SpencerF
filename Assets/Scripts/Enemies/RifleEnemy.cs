@@ -4,7 +4,7 @@ public class RifleEnemy : MonoBehaviour
 {
     //movement settings
     public float moveSpeed = 3f;
-    public float attackRange = 8f;
+    public float attackRange = 20f;
 
     //shooting settings
     public GameObject bulletPrefab;
@@ -13,11 +13,21 @@ public class RifleEnemy : MonoBehaviour
 
     private Transform player;
     private float nextFireTime;
+    //audio
+    public AudioSource audioSource;
+    public AudioClip rifleSound;
+    //public AudioClip minigunSound;
+    //public AudioClip shotgunSound;
+    public AudioClip hitSound;
+    //animation
+    public Transform fireAnimationPoint;
+    [SerializeField] private GameObject fireEffectPrefab;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         GameObject playerObject = GameObject.FindWithTag("player_ship");
+        audioSource = gameObject.GetComponent<AudioSource>();
 
         if (playerObject != null)
         {
@@ -64,7 +74,7 @@ public class RifleEnemy : MonoBehaviour
         }
 
         Vector2 direction = (player.position - transform.position).normalized;
-        Vector3 spawnPosition = transform.position + (Vector3)(direction * bulletOffset);
+        Vector3 spawnPosition = fireAnimationPoint.position; //transform.position + (Vector3)(direction * bulletOffset);
 
         //rotate bullet toward player
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
@@ -77,5 +87,13 @@ public class RifleEnemy : MonoBehaviour
         {
             enemyBullet.SetDirection(direction);
         }
+        playFireEffect(0.2f);
+        audioSource.PlayOneShot(rifleSound);
+    }
+    private void playFireEffect(float scale) {
+        GameObject fireEffect = Instantiate(fireEffectPrefab, fireAnimationPoint.position, fireAnimationPoint.rotation);
+        fireEffect.transform.localScale = new Vector3(scale, scale, 1f);
+        fireEffect.GetComponent<Animator>().Play("bullet_fire_effect");
+        Destroy(fireEffect, 0.25f);
     }
 }

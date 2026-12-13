@@ -4,7 +4,7 @@ public class MinigunEnemy : MonoBehaviour
 {
     //movement settings
     public float moveSpeed = 3f;
-    public float attackRange = 8f;
+    public float attackRange = 15f;
 
     //shooting settings
     public GameObject bulletPrefab;
@@ -13,6 +13,15 @@ public class MinigunEnemy : MonoBehaviour
 
     private Transform player;
     private float nextFireTime;
+    //animation
+    public Transform fireAnimationPoint;
+    [SerializeField] private GameObject fireEffectPrefab;
+    //audio
+    public AudioSource audioSource;
+    //public AudioClip rifleSound;
+    public AudioClip minigunSound;
+    //public AudioClip shotgunSound;
+    public AudioClip hitSound;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -77,5 +86,13 @@ public class MinigunEnemy : MonoBehaviour
         {
             enemyBullet.SetDirection(direction);
         }
+        audioSource.PlayOneShot(minigunSound);
+        playFireEffect(0.2f);
+    }
+    private void playFireEffect(float scale) {
+        GameObject fireEffect = Instantiate(fireEffectPrefab, fireAnimationPoint.position, fireAnimationPoint.rotation);
+        fireEffect.transform.localScale = new Vector3(scale, scale, 1f);
+        fireEffect.GetComponent<Animator>().Play("bullet_fire_effect");
+        Destroy(fireEffect, 0.25f);
     }
 }

@@ -306,7 +306,11 @@ MonoBehaviour:
   speed: 8
   lifetime: 3
   audioSource: {fileID: 0}
-  bulletHit: {fileID: 8300000, guid: de2628fc17e89824cacaee133ba0883f, type: 3}
+  sfx_bulletHit: {fileID: 8300000, guid: de2628fc17e89824cacaee133ba0883f, type: 3}
+  rb: {fileID: 2511886148645632375}
+  sr: {fileID: 6480943551346318062}
+  coll: {fileID: 3472679462921400127}
+  animator: {fileID: 8166272149920112893}
 --- !u!1 &7032988855307113914
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,6 +10,15 @@ public class RammingEnemy : MonoBehaviour
     private bool playerHit = false;
     private float moveTowardsPlayerAgain = 0f;
     public float retreatDuration = 1f;
+    //animation
+    public Transform fireAnimationPoint;
+    [SerializeField] private GameObject fireEffectPrefab;
+    //audio
+    public AudioSource audioSource;
+    public AudioClip rifleSound;
+    //public AudioClip minigunSound;
+    //public AudioClip shotgunSound;
+    public AudioClip hitSound;
 
     void Start()
     {
@@ -69,8 +78,15 @@ public class RammingEnemy : MonoBehaviour
             {
                 playerHealth.TakeDamage(ramDamage);
             }
-
+            playFireEffect(0.35f);
+            audioSource.PlayOneShot(hitSound);
             playerHit = true;
         }
+    }
+    private void playFireEffect(float scale) {
+        GameObject fireEffect = Instantiate(fireEffectPrefab, fireAnimationPoint.position, fireAnimationPoint.rotation);
+        fireEffect.transform.localScale = new Vector3(scale, scale, 1f);
+        fireEffect.GetComponent<Animator>().Play("bullet_fire_effect");
+        Destroy(fireEffect, 0.25f);
     }
 }
