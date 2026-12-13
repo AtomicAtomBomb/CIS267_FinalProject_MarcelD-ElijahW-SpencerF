@@ -1,3 +1,4 @@
+//using System.Numerics;
 using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
@@ -5,6 +6,9 @@ public class EnemyHealth : MonoBehaviour
     //health
     public float maxHealth = 100f;
     public float currentHealth;
+
+    public GameObject explosionPrefab;
+    public float explosionSize;
 
     //set starting health
     void Start()
@@ -39,6 +43,13 @@ public class EnemyHealth : MonoBehaviour
         if (level != null)
         {
             level.EnemyDefeated();
+        }
+
+        //spawn explosion
+        if (explosionPrefab != null)
+        {
+            GameObject explosion = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+            explosion.transform.localScale = new Vector3(explosionSize, explosionSize, 1f);
         }
 
         Destroy(gameObject);

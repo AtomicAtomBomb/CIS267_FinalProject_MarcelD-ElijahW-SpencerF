@@ -10,6 +10,7 @@ public class Weapon : MonoBehaviour
     public Transform firePoint1;
     public Transform firePoint2;
     public Transform firePoint3;
+    public Transform fireAnimationPoint;
     public float fireForce = 20f;
     public float fireRate = 0.02f;
     public bool rifleEquipped = true;
@@ -30,6 +31,8 @@ public class Weapon : MonoBehaviour
     public float minigunCooldown = 0.05f;
     public float shotgunCooldown = 0.75f;
     public float bombCooldown = 1.5f;
+    //fire effect
+    [SerializeField] private GameObject fireEffectPrefab;
 
     void Start()
     {
@@ -115,12 +118,16 @@ public class Weapon : MonoBehaviour
     {
         GameObject bullet = Instantiate(rifleBulletPrefab, firePoint1.position, firePoint1.rotation);
         bullet.GetComponent<Rigidbody2D>().AddForce(firePoint1.up * fireForce, ForceMode2D.Impulse);
+        //effect
+        playFireEffect(0.2f);
     }
 
     public void machineGunFire()
     {
         GameObject bullet = Instantiate(rifleBulletPrefab, firePoint1.position, firePoint1.rotation);
         bullet.GetComponent<Rigidbody2D>().AddForce(firePoint1.up * fireForce, ForceMode2D.Impulse);
+        //effect
+        playFireEffect(0.2f);
     }
 
     public void shotgunFire()
@@ -131,6 +138,8 @@ public class Weapon : MonoBehaviour
         shotgunBullet1.GetComponent<Rigidbody2D>().AddForce(firePoint1.up * fireForce, ForceMode2D.Impulse);
         shotgunBullet2.GetComponent<Rigidbody2D>().AddForce(firePoint2.up * fireForce, ForceMode2D.Impulse);
         shotgunBullet3.GetComponent<Rigidbody2D>().AddForce(firePoint3.up * fireForce, ForceMode2D.Impulse);
+        //effect
+        playFireEffect(0.2f);
     }
 
     //fire bomb
@@ -146,5 +155,13 @@ public class Weapon : MonoBehaviour
         {
             rb.AddForce(firePoint1.up * fireForce, ForceMode2D.Impulse);
         }
+        //effect
+        playFireEffect(0.2f);
+    }
+    private void playFireEffect(float scale) {
+        GameObject fireEffect = Instantiate(fireEffectPrefab, fireAnimationPoint.position, fireAnimationPoint.rotation);
+        fireEffect.transform.localScale = new Vector3(scale, scale, 1f);
+        fireEffect.GetComponent<Animator>().Play("bullet_fire_effect");
+        Destroy(fireEffect, 0.25f);
     }
 }

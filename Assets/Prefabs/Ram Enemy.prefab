@@ -261,7 +261,7 @@ MonoBehaviour:
   ramDamage: 25
   player: {fileID: 0}
   moveAfterHit: {fileID: 7701467786789243931}
-  retreatDuration: 1
+  retreatDuration: 6
 --- !u!114 &6903472664746466716
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276,6 +276,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 100
   currentHealth: 0
+  explosionPrefab: {fileID: 1203466050703345, guid: 930be64cacb3afb49807b33882df8d38, type: 3}
+  explosionSize: 6
 --- !u!114 &8001922282390349884
 MonoBehaviour:
   m_ObjectHideFlags: 0

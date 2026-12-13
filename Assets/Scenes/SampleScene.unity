@@ -2583,6 +2583,11 @@ Transform:
   - {fileID: 1127892932}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &702433424 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5431472735303045104, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
+  m_PrefabInstance: {fileID: 1788724328569348704}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &705705375
 GameObject:
   m_ObjectHideFlags: 0
@@ -7545,6 +7550,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: player_ship
       objectReference: {fileID: 0}
+    - target: {fileID: 8352191119729558501, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
+      propertyPath: fireEffectPrefab
+      value: 
+      objectReference: {fileID: 3248690258476120840, guid: 3d9e2bad856af1e43a9cc8ca1f9ccde9, type: 3}
+    - target: {fileID: 8352191119729558501, guid: a3de7785343f0254099d1f4489ef91ab, type: 3}
+      propertyPath: fireAnimationPoint
+      value: 
+      objectReference: {fileID: 702433424}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

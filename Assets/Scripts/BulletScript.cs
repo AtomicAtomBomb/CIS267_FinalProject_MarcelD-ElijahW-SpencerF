@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+//using System.Numerics;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -44,7 +45,7 @@ public class BulletScript : MonoBehaviour
             coll.enabled = false;
             audioSource.PlayOneShot(enemyHit);
             animator.Play("bullet_fire_effect");
-
+            transform.localScale = new Vector3(0.3f, 0.3f, 1f);
             Debug.Log("Bullet Gone");
 
             //damage enemy
@@ -54,6 +55,7 @@ public class BulletScript : MonoBehaviour
             {
                 enemyHealth.TakeDamage(damage);
             }
+            Destroy(this.gameObject, 0.25f);
         }
     }
 

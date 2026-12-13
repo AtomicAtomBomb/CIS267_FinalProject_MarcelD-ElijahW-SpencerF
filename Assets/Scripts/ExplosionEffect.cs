@@ -26,8 +26,8 @@ public class ExplosionEffect : MonoBehaviour
             int randomSound = Random.Range(0, explosionSounds.Length);
             audioSource.PlayOneShot(explosionSounds[randomSound]);
         }
-
+        Destroy(GetComponent<SpriteRenderer>(), 0.5f);
         //destroy explosion
-        Destroy(gameObject, lifetime);
+        Destroy(gameObject, 2f);
     }
 }

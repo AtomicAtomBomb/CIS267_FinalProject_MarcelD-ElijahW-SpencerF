@@ -218,6 +218,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 100
   currentHealth: 0
+  explosionPrefab: {fileID: 1203466050703345, guid: 930be64cacb3afb49807b33882df8d38, type: 3}
+  explosionSize: 5
 --- !u!114 &2294531841103689433
 MonoBehaviour:
   m_ObjectHideFlags: 0

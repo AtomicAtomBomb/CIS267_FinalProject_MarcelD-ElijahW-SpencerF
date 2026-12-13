@@ -129,6 +129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49cbb4ddc27dacc47b208746d4866318, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EffectScript
+  lifetime: 0.5
 --- !u!82 &8211452593984975281
 AudioSource:
   m_ObjectHideFlags: 0
